@@ -117,7 +117,9 @@ for path in html_files:
             require("default-src" in names, f"{rel_path} CSP is missing default-src")
             require("script-src" in names, f"{rel_path} CSP is missing script-src")
             require("connect-src" in names, f"{rel_path} CSP is missing connect-src")
-            require(all(len(p.split()) >= 2 for p in directives), f"{rel_path} CSP contains an empty directive")
+            flag_directives = {"upgrade-insecure-requests", "block-all-mixed-content"}
+            invalid_directives = [p for p in directives if len(p.split()) < 2 and p.split()[0].lower() not in flag_directives]
+            require(not invalid_directives, f"{rel_path} CSP contains an invalid empty directive")
 
 contact_path = ROOT / "contact/index.html"
 if contact_path.is_file():
