@@ -4,57 +4,57 @@
 
 ## Primary website
 
-- [Home](https://niazmahmudminhaz.github.io/)
-- [Services](https://niazmahmudminhaz.github.io/services/)
-- [About](https://niazmahmudminhaz.github.io/about/)
-- [Case Studies](https://niazmahmudminhaz.github.io/case-studies/)
-- [Blog](https://niazmahmudminhaz.github.io/blog/)
-- [FAQ](https://niazmahmudminhaz.github.io/faq/)
-- [Contact](https://niazmahmudminhaz.github.io/contact/)
-- [Certifications](https://niazmahmudminhaz.github.io/about/#certifications)
+- [Home](https://niazmahmudminhaz.pages.dev/)
+- [Services](https://niazmahmudminhaz.pages.dev/services/)
+- [About](https://niazmahmudminhaz.pages.dev/about/)
+- [Case Studies](https://niazmahmudminhaz.pages.dev/case-studies/)
+- [Blog](https://niazmahmudminhaz.pages.dev/blog/)
+- [FAQ](https://niazmahmudminhaz.pages.dev/faq/)
+- [Contact](https://niazmahmudminhaz.pages.dev/contact/)
+- [Certifications](https://niazmahmudminhaz.pages.dev/about/#certifications)
 
 ## Core SEO services
 
-- [SEO Consultation](https://niazmahmudminhaz.github.io/services/seo-consultation/)
-- [SEO Audits](https://niazmahmudminhaz.github.io/services/seo-audits/)
-- [Technical SEO](https://niazmahmudminhaz.github.io/services/technical-seo/)
-- [On-Page SEO](https://niazmahmudminhaz.github.io/services/on-page-seo/)
-- [Local SEO](https://niazmahmudminhaz.github.io/services/local-seo/)
-- [Off-Page SEO](https://niazmahmudminhaz.github.io/services/off-page-seo/)
-- [Backlink Analysis](https://niazmahmudminhaz.github.io/services/backlink-analysis/)
+- [SEO Consultation](https://niazmahmudminhaz.pages.dev/services/seo-consultation/)
+- [SEO Audits](https://niazmahmudminhaz.pages.dev/services/seo-audits/)
+- [Technical SEO](https://niazmahmudminhaz.pages.dev/services/technical-seo/)
+- [On-Page SEO](https://niazmahmudminhaz.pages.dev/services/on-page-seo/)
+- [Local SEO](https://niazmahmudminhaz.pages.dev/services/local-seo/)
+- [Off-Page SEO](https://niazmahmudminhaz.pages.dev/services/off-page-seo/)
+- [Backlink Analysis](https://niazmahmudminhaz.pages.dev/services/backlink-analysis/)
 
 ## AI and search services
 
-- [AI Search SEO](https://niazmahmudminhaz.github.io/services/ai-search-seo/)
-- [AEO](https://niazmahmudminhaz.github.io/services/aeo/)
-- [GEO](https://niazmahmudminhaz.github.io/services/geo/)
-- [GBO](https://niazmahmudminhaz.github.io/services/gbo/)
+- [AI Search SEO](https://niazmahmudminhaz.pages.dev/services/ai-search-seo/)
+- [AEO](https://niazmahmudminhaz.pages.dev/services/aeo/)
+- [GEO](https://niazmahmudminhaz.pages.dev/services/geo/)
+- [GBO](https://niazmahmudminhaz.pages.dev/services/gbo/)
 
 ## Ecommerce and platform SEO
 
-- [Ecommerce SEO](https://niazmahmudminhaz.github.io/services/ecommerce-seo/)
-- [Shopify SEO](https://niazmahmudminhaz.github.io/services/shopify-seo/)
-- [WooCommerce SEO](https://niazmahmudminhaz.github.io/services/woocommerce-seo/)
-- [WordPress SEO](https://niazmahmudminhaz.github.io/services/wordpress-seo/)
-- [Webflow SEO](https://niazmahmudminhaz.github.io/services/webflow-seo/)
-- [Wix SEO](https://niazmahmudminhaz.github.io/services/wix-seo/)
-- [Squarespace SEO](https://niazmahmudminhaz.github.io/services/squarespace-seo/)
+- [Ecommerce SEO](https://niazmahmudminhaz.pages.dev/services/ecommerce-seo/)
+- [Shopify SEO](https://niazmahmudminhaz.pages.dev/services/shopify-seo/)
+- [WooCommerce SEO](https://niazmahmudminhaz.pages.dev/services/woocommerce-seo/)
+- [WordPress SEO](https://niazmahmudminhaz.pages.dev/services/wordpress-seo/)
+- [Webflow SEO](https://niazmahmudminhaz.pages.dev/services/webflow-seo/)
+- [Wix SEO](https://niazmahmudminhaz.pages.dev/services/wix-seo/)
+- [Squarespace SEO](https://niazmahmudminhaz.pages.dev/services/squarespace-seo/)
 
 ## Geographic and specialized SEO
 
-- [Hyperlocal SEO](https://niazmahmudminhaz.github.io/services/hyperlocal-seo/)
-- [International SEO](https://niazmahmudminhaz.github.io/services/international-seo/)
-- [Personal Authority SEO](https://niazmahmudminhaz.github.io/services/personal-authority-seo/)
-- [White-Hat SEO](https://niazmahmudminhaz.github.io/services/white-hat-seo/)
+- [Hyperlocal SEO](https://niazmahmudminhaz.pages.dev/services/hyperlocal-seo/)
+- [International SEO](https://niazmahmudminhaz.pages.dev/services/international-seo/)
+- [Personal Authority SEO](https://niazmahmudminhaz.pages.dev/services/personal-authority-seo/)
+- [White-Hat SEO](https://niazmahmudminhaz.pages.dev/services/white-hat-seo/)
 
 ## Research and education
 
-- [Blog](https://niazmahmudminhaz.github.io/blog/)
-- [SEO Strategy Lab](https://niazmahmudminhaz.github.io/seo-strategy-lab/)
+- [Blog](https://niazmahmudminhaz.pages.dev/blog/)
+- [SEO Strategy Lab](https://niazmahmudminhaz.pages.dev/seo-strategy-lab/)
 
 ## Sitemap discovery
 
-- [XML Sitemap](https://niazmahmudminhaz.github.io/sitemap.xml)
+- [XML Sitemap](https://niazmahmudminhaz.pages.dev/sitemap.xml)
 
 ## Entity and content guidance
 

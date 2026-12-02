@@ -3,7 +3,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://niazmahmudminhaz.github.io"
+BASE = "https://niazmahmudminhaz.pages.dev"
 
 
 def page_url(path: Path) -> str:
