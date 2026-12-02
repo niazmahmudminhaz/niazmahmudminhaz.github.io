@@ -58,12 +58,12 @@ if script_path.exists():
 
 for path in ROOT.rglob("*.html"):
     content = path.read_text(encoding="utf-8", errors="replace")
-    canonical = re.search(
-        r'''<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)''',
-        content,
-        re.I,
-    )
-    if canonical and not canonical.group(1).startswith(BASE + "/"):
+    canonical_tag = re.search(r'<link\\b[^>]*\\brel=["\\']canonical["\\'][^>]*>', content, re.I)
+    canonical_url = None
+    if canonical_tag:
+        href = re.search(r'\\bhref=["\\']([^"\\']+)', canonical_tag.group(0), re.I)
+        canonical_url = href.group(1) if href else None
+    if canonical_tag and (not canonical_url or not canonical_url.startswith(BASE + "/")):
         errors.append(f"Canonical is not on the primary host: {path}")
     jsonld_blocks = re.findall(
         r'''<script[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>''',
