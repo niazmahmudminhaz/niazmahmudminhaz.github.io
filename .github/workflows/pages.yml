@@ -106,7 +106,7 @@ jobs:
           ga_include_pattern = re.compile(r"\{%\s*include\s+ga4\.html\s*%\}", re.IGNORECASE)
           existing_gtm_head_pattern = re.compile(r"googletagmanager\.com/gtm\.js\?id=GTM-NKHP3LS4", re.IGNORECASE)
           existing_gtm_body_pattern = re.compile(r"googletagmanager\.com/ns\.html\?id=GTM-NKHP3LS4", re.IGNORECASE)
-          csp_tag_pattern = re.compile(r'<meta\\b[^>]*http-equiv=["\\']Content-Security-Policy["\\'][^>]*>', re.IGNORECASE | re.DOTALL)
+          csp_tag_pattern = re.compile(r'<meta\b[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*>', re.IGNORECASE | re.DOTALL)
 
           def update_csp(match):
               tag = match.group(0)
