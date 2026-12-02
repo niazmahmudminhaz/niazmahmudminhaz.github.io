@@ -58,13 +58,18 @@ if script_path.exists():
 
 for path in ROOT.rglob("*.html"):
     content = path.read_text(encoding="utf-8", errors="replace")
-    canonical_tag = re.search(r'<link\\b[^>]*\\brel=["\\']canonical["\\'][^>]*>', content, re.I)
+    canonical_tag = re.search(
+        r'''<link\b[^>]*\brel=["']canonical["'][^>]*>''',
+        content,
+        re.I,
+    )
     canonical_url = None
     if canonical_tag:
-        href = re.search(r'\\bhref=["\\']([^"\\']+)', canonical_tag.group(0), re.I)
+        href = re.search(r'''\bhref=["']([^"']+)''', canonical_tag.group(0), re.I)
         canonical_url = href.group(1) if href else None
     if canonical_tag and (not canonical_url or not canonical_url.startswith(BASE + "/")):
         errors.append(f"Canonical is not on the primary host: {path}")
+
     jsonld_blocks = re.findall(
         r'''<script[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>''',
         content,
@@ -114,6 +119,6 @@ if redirects_path.exists():
         errors.append(f"Expected 13 permanent legacy-path redirects; found {len(rules)}.")
 
 if errors:
-    print("\\n".join(errors))
+    print("\n".join(errors))
     raise SystemExit(f"Deployment audit failed with {len(errors)} issue(s).")
 print("Deployment audit passed: host, sitemap, canonicals, JSON-LD, contact, analytics, security and redirect files.")
