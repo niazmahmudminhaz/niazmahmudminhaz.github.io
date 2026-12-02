@@ -1,15 +1,22 @@
-# Jekyll configuration for niazmahmudminhaz.github.io
+# Jekyll configuration for niazmahmudminhaz.pages.dev
 # Jekyll is used only as a generation layer; existing HTML remains page-owned.
 title: "Niaz Mahmud Minhaz | SEO Consultant"
-url: "https://niazmahmudminhaz.github.io"
+url: "https://niazmahmudminhaz.pages.dev"
 markdown: kramdown
 include:
   - .well-known
+  - _headers
+  - _headers
+  - _redirects
 exclude:
   - README.md
   - MIGRATION_NOTES.md
   - TOPICAL_AUTHORITY_NOTES.md
+  - CLAUDE.md
+  - scripts
   - Gemfile
   - Gemfile.lock
+  - CLAUDE.md
+  - scripts
 plugins:
   - jekyll-redirect-from

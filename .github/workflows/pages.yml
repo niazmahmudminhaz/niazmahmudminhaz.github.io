@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions: {}
@@ -39,7 +42,9 @@ jobs:
           external = '<script src="https://js.hcaptcha.com/1/api.js" async defer></script>\n<script src="/contact-form.js" defer></script>'
           body_pattern = re.compile(r'</body>', re.IGNORECASE)
           old_script_pattern = re.compile(r'<script src=["\']https://web3forms\.com/client/script\.js["\'][^>]*></script>', re.IGNORECASE)
-          old_inline_pattern = re.compile(r'<script>const form=document\.getElementById\(["\']seoContactForm["\']\).*?</script>', re.IGNORECASE | re.DOTALL)
+          hcaptcha_script_pattern = re.compile(r'<script\b[^>]*src=["\']https://js\.hcaptcha\.com/1/api\.js[^"\']*["\'][^>]*></script>', re.IGNORECASE)
+          contact_script_pattern = re.compile(r'<script\b[^>]*src=["\']/contact-form\.js["\'][^>]*></script>', re.IGNORECASE)
+          old_inline_pattern = re.compile(r'<script\b[^>]*>\s*const\s+form\s*=\s*document\.getElementById\(\s*["\']seoContactForm["\']\s*\).*?</script>', re.IGNORECASE | re.DOTALL)
           changed = 0
 
           for path in root.rglob('*.html'):
@@ -56,11 +61,12 @@ jobs:
                   text = text.replace('<input type="hidden" name="from_name" value="Niaz Mahmud Minhaz Website">', '<input type="hidden" name="from_name" value="Niaz Mahmud Minhaz Website"><input type="checkbox" name="botcheck" style="display:none">', 1)
               text = old_script_pattern.sub('', text)
               text = old_inline_pattern.sub('', text)
+              text = hcaptcha_script_pattern.sub('', text)
+              text = contact_script_pattern.sub('', text)
               if '/contact-form.js' not in text:
                   text = body_pattern.sub(external + '\n</body>', text, count=1)
               if 'js.hcaptcha.com/1/api.js' not in text:
                   text = body_pattern.sub('<script src="https://js.hcaptcha.com/1/api.js" async defer></script>\n</body>', text, count=1)
-              text = re.sub(r'<p><strong>Email:</strong>.*?</p>', '', text, count=1, flags=re.IGNORECASE | re.DOTALL)
 
               if text != original:
                   path.write_text(text, encoding='utf-8')
@@ -165,11 +171,17 @@ jobs:
           print(f"Prepared {files_checked} source HTML files; updated {changed} files for GA4/GTM.")
           print(f"Injected GTM head snippet into {gtm_head_injected} page(s) and GTM body fallback into {gtm_body_injected} page(s).")
 
+      - name: Normalize all public URLs to the Cloudflare primary host
+        run: python scripts/normalize-host.py
+
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
         with:
           source: ./
           destination: ./_site
+
+      - name: Verify Cloudflare host migration, contact form, and public output
+        run: python scripts/check-deployment-output.py ./_site
 
       # Verify real site document pages only. Redirect-only artifacts and the
       # accidental Jekyll rendering of repository documentation are excluded.
@@ -217,6 +229,9 @@ jobs:
 
           print(f'GTM verification passed for all {checked} real document page(s). Excluded {len(excluded)} non-document generated artifact(s).')
 
+      - name: Verify SEO migration, contact and security output
+        run: python scripts/check-deployment.py
+
       - name: Upload verified site for Cloudflare Pages
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         continue-on-error: true
@@ -233,6 +248,7 @@ jobs:
           path: ./_site
 
   deploy:
+    if: github.event_name != 'pull_request'
     permissions:
       pages: write
       id-token: write
@@ -247,6 +263,7 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
   deploy-cloudflare:
+    if: github.event_name != 'pull_request'
     name: Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
     needs: build
@@ -265,6 +282,11 @@ jobs:
           test -s ./_site/robots.txt
           test -s ./_site/sitemap.xml
           test -s ./_site/.well-known/security.txt
+          test -s ./_site/_headers
+          test -s ./_site/_redirects
+          test ! -e ./_site/CLAUDE.md
+          test ! -e ./_site/CLAUDE.html
+          test ! -d ./_site/scripts
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4

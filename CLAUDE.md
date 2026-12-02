@@ -1,8 +1,8 @@
 # CLAUDE.md — Niaz Mahmud Minhaz SEO Consultant Website
 
 ## Project
-Personal SEO consultant portfolio. Jekyll-processed static site on GitHub Pages.
-~71 published pages. Production: https://niazmahmudminhaz.github.io/
+Personal SEO consultant portfolio. Jekyll-processed static site deployed on Cloudflare Pages through GitHub Actions; GitHub Pages remains a legacy mirror during migration.
+~71 published pages. Production: https://niazmahmudminhaz.pages.dev/
 Subject/owner: Niaz Mahmud Minhaz — SEO consultant, Dhaka, Bangladesh, global remote.
 
 ## Current working phase
