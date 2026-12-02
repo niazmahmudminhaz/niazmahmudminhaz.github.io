@@ -115,8 +115,8 @@ if redirects_path.exists():
         line for line in redirects_path.read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.lstrip().startswith("#")
     ]
-    if len(rules) != 13 or any(not line.rstrip().endswith("301") for line in rules):
-        errors.append(f"Expected 13 permanent legacy-path redirects; found {len(rules)}.")
+    if len(rules) != 17 or any(not line.rstrip().endswith("301") for line in rules):
+        errors.append(f"Expected 17 permanent legacy-path redirects; found {len(rules)}.")
 
 if errors:
     print("\n".join(errors))
