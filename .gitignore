@@ -1,0 +1,28 @@
+# Local Jekyll/Cloudflare build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+.bundler/
+vendor/bundle/
+.wrangler/
+node_modules/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials*.json
+service-account*.json
+*.tfstate
+*.tfstate.backup
+
+# Local logs and OS files
+*.log
+.DS_Store
+Thumbs.db
