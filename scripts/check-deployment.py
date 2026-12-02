@@ -42,18 +42,35 @@ if robots_path.exists():
 for path in ROOT.rglob("*"):
     if not path.is_file() or path.name == "script.js":
         continue
-    if path.suffix.lower() not in {".html", ".xml", ".txt", ".json"}:
+    if path.suffix.lower() not in {".html", ".xml", ".txt", ".json", ".js"}:
         continue
     content = path.read_text(encoding="utf-8", errors="replace")
     if OLD_HOST in content:
         errors.append(f"Old hostname remains in public output: {path}")
 
+script_path = ROOT / "script.js"
+if script_path.exists():
+    script = script_path.read_text(encoding="utf-8")
+    if f"window.location.hostname === '{OLD_HOST}'" not in script:
+        errors.append("Legacy-host redirect guard is missing from script.js.")
+    if BASE not in script:
+        errors.append("Dynamic structured data does not use the new primary host.")
+
 for path in ROOT.rglob("*.html"):
     content = path.read_text(encoding="utf-8", errors="replace")
-    canonical = re.search(r'<link[^>]+rel=["\\']canonical["\\'][^>]+href=["\\']([^"\\']+)', content, re.I)
+    canonical = re.search(
+        r'''<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)''',
+        content,
+        re.I,
+    )
     if canonical and not canonical.group(1).startswith(BASE + "/"):
         errors.append(f"Canonical is not on the primary host: {path}")
-    for block in re.findall(r'<script[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>', content, re.I | re.S):
+    jsonld_blocks = re.findall(
+        r'''<script[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>''',
+        content,
+        re.I | re.S,
+    )
+    for block in jsonld_blocks:
         try:
             json.loads(block)
         except Exception as exc:
@@ -84,15 +101,19 @@ if headers_path.exists():
     headers = headers_path.read_text(encoding="utf-8")
     if "frame-ancestors" not in headers or "Strict-Transport-Security" not in headers:
         errors.append("_headers is missing required security directives.")
+    if "X-Robots-Tag: noindex" not in headers:
+        errors.append("Preview deployments are missing the noindex header.")
 
 redirects_path = ROOT / "_redirects"
 if redirects_path.exists():
-    rules = [line for line in redirects_path.read_text(encoding="utf-8").splitlines()
-             if line.strip() and not line.lstrip().startswith("#")]
+    rules = [
+        line for line in redirects_path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
     if len(rules) != 13 or any(not line.rstrip().endswith("301") for line in rules):
         errors.append(f"Expected 13 permanent legacy-path redirects; found {len(rules)}.")
 
 if errors:
-    print("\n".join(errors))
+    print("\\n".join(errors))
     raise SystemExit(f"Deployment audit failed with {len(errors)} issue(s).")
 print("Deployment audit passed: host, sitemap, canonicals, JSON-LD, contact, analytics, security and redirect files.")
