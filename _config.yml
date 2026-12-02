@@ -15,5 +15,14 @@ exclude:
   - scripts
   - Gemfile
   - Gemfile.lock
+  - .env
+  - .env.*
+  - Makefile
+  - makefile
+  - wrangler.toml
+  - wrangler.jsonc
+  - .wrangler
+  - node_modules
+  - .github
 plugins:
   - jekyll-redirect-from

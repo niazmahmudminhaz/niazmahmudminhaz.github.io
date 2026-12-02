@@ -26,6 +26,42 @@ for item in required:
 for item in ("CLAUDE.md", "CLAUDE.html", "scripts", "TOPICAL_AUTHORITY_NOTES.html", "MIGRATION_NOTES.html"):
     require(not (ROOT / item).exists(), f"Internal project file leaked into output: {item}")
 
+
+# Never publish local credentials, private keys, Git metadata, or build/developer tooling.
+sensitive_names = [
+    re.compile(r"(^|/)\.env(?:\..*)?$", re.I),
+    re.compile(r"\.(?:pem|key|p12|pfx|keystore)$", re.I),
+    re.compile(r"(^|/)(?:credentials?(?:\.[^/]*)?|service-account(?:\.[^/]*)?)$", re.I),
+    re.compile(r"\.tfstate(?:\.backup)?$", re.I),
+]
+blocked_directories = {".git", ".github", ".wrangler", "node_modules"}
+for path in ROOT.rglob("*"):
+    if not path.exists():
+        continue
+    relative = path.relative_to(ROOT).as_posix()
+    if path.is_dir():
+        require(path.name not in blocked_directories, f"Private/tooling directory leaked into output: {relative}")
+        continue
+    require(not any(pattern.search(relative) for pattern in sensitive_names),
+            f"Credential-like file leaked into output: {relative}")
+
+secret_patterns = [
+    (re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"), "private-key material"),
+    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b"), "GitHub token"),
+    (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{30,}\b"), "GitHub fine-grained token"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "AWS access-key identifier"),
+]
+for path in ROOT.rglob("*"):
+    if not path.is_file() or path.suffix.lower() not in {".html", ".js", ".json", ".txt", ".xml", ".css", ".svg", ".webmanifest"}:
+        continue
+    try:
+        content = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        continue
+    for pattern, label in secret_patterns:
+        require(not pattern.search(content), f"{label} pattern detected in public output: {path.relative_to(ROOT)}")
+
+
 # Sitemap: preserve the existing 96 URL paths and switch only the hostname.
 sitemap_path = ROOT / "sitemap.xml"
 if sitemap_path.is_file():
